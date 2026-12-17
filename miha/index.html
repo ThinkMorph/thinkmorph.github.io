@@ -1069,6 +1069,26 @@ svg.inl{width:.8em;height:.8em;vertical-align:-.04em;color:var(--purple)}
 .pill.tbd:hover{background:#f0eee8;transform:none;box-shadow:none}
 .pill.tbd em{font:700 .62rem/1 var(--mono);font-style:normal;letter-spacing:.07em;color:#81807a;background:#fff;border:1px solid #dbd9d0;border-radius:5px;padding:3px 5px}
 
+/* ── ThinkMorph family band ─────────────────────────────────────────────── */
+#family{border-top:1px solid var(--line)}
+.fam-lead{max-width:63ch;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:1.03rem}
+.fam{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:0;padding:0}
+.fam li{margin:0;display:flex}
+.fam a,.fam .here{display:flex;flex-direction:column;gap:8px;width:100%;padding:19px 21px;border:1px solid var(--line);border-radius:17px;background:#fff;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+.fam a:hover{border-color:#cdc9e0;transform:translateY(-2px);box-shadow:0 8px 22px #3131471a}
+.fam .here{background:var(--paper);border-style:dashed}
+.fam .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.fam .nm .w{white-space:nowrap}
+.fam .sfx{color:var(--teal)}
+.fam .vn{font:700 .6rem/1 var(--mono);font-style:normal;letter-spacing:.07em;color:#81807a;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:3px 5px}
+.fam .here .vn{background:#fff}
+.fam p{margin:0;font-size:.93rem;line-height:1.52;color:var(--muted)}
+.fam .you{margin-top:auto;padding-top:4px;font:700 .62rem/1 var(--mono);letter-spacing:.07em;color:var(--teal)}
+@media (max-width:860px){.fam{grid-template-columns:1fr}}
+#related div{min-width:198px}
+#related a{white-space:nowrap}
+#related hr.fam-div{margin:6px 8px;border:0;border-top:1px solid var(--line)}
+#related .fam-lbl{display:block;padding:8px 14px 4px;font:700 .6rem/1 var(--mono);letter-spacing:.07em;color:#8a8982}
 </style>
 </head>
 <body>
@@ -1096,7 +1116,7 @@ svg.inl{width:.8em;height:.8em;vertical-align:-.04em;color:var(--purple)}
 <nav id="navigation" aria-label="Page">
 <a href="#overview" aria-current="location">Overview</a><a href="#method">Data &amp; Methods</a><a href="#spotlight">Spotlight &amp; Results</a><a href="#trajectories">Examples</a><a href="#citation">Citation</a>
 <details id="related"><summary>More Research <svg><use href="#down"/></svg></summary>
-<div><a href="https://thinkmorph.github.io/">ThinkMorph ↗</a><a href="https://adareasoner.github.io/">AdaReasoner ↗</a></div>
+<div><span class="fam-lbl">THINKMORPH</span><a href="https://thinkmorph.github.io/">ThinkMorph ↗</a><a href="https://thinkmorph.github.io/ssl/">ThinkMorph-SSL ↗</a><hr class="fam-div"><span class="fam-lbl">RELATED</span><a href="https://adareasoner.github.io/">AdaReasoner ↗</a></div>
 </details></nav>
 </div></header>
 <main id="overview">
@@ -1308,6 +1328,16 @@ svg.inl{width:.8em;height:.8em;vertical-align:-.04em;color:var(--purple)}
 </div>
 <p class="xp-foot">Every trajectory is one sample of ThinkMorph-MiHa on a benchmark test question. The reasoning text is the model’s own output, shown in full. The Direct answer routes on VSP and HardBLINK are illustrations that show the ground-truth answer. Arrow keys also step through the stages.</p>
 </div></section>
+<section id="family" class="wrap block"><div class="narrow">
+<h2>Part of ThinkMorph</h2>
+<p class="fam-lead">ThinkMorph is a line of work on native multimodal reasoning: text and images taking turns inside one thinking process, rather than a language model narrating what it sees. When perception is the bottleneck, there are two usual answers &mdash; call a tool that returns the image you need, or have the model imagine it &mdash; and they are treated as alternatives. MiHa puts both in one model, on the same questions, and finds that each route gets stronger for it.</p>
+</div>
+<ol class="fam">
+<li><a href="https://thinkmorph.github.io/"><span class="nm"><span class="w">ThinkMorph</span><em class="vn">ICLR 2026</em></span><p>A first attempt at unified multimodal reasoning: interleaved text&ndash;image thought, and the coordination that emerges once the visual steps carry their share.</p></a></li>
+<li><a href="https://thinkmorph.github.io/ssl/"><span class="nm"><span class="w">ThinkMorph<span class="sfx">-SSL</span></span><em class="vn">NeurIPS 2026</em></span><p>Interleaved reasoning needs intermediate images someone had to design. Pretext tasks lift that limit, so the practice can scale without them.</p></a></li>
+<li><div class="here"><span class="nm"><span class="w">ThinkMorph<span class="sfx">-MiHa</span></span><em class="vn">arXiv 2026</em></span><p>Imagination and tool use, learned together on the same questions, with the model free to switch when one of them fails.</p><span class="you">You are here</span></div></li>
+</ol>
+</section>
 <section id="citation" class="wrap block"><div class="narrow">
 <h2>BibTeX</h2>
 <div class="bib"><button id="copy" aria-live="polite"><svg><use href="#copyIcon"/></svg><span>Copy</span></button>
