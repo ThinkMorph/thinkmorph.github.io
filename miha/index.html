@@ -1072,6 +1072,8 @@ svg.inl{width:.8em;height:.8em;vertical-align:-.04em;color:var(--purple)}
 /* ── ThinkMorph family band ─────────────────────────────────────────────── */
 #family{border-top:1px solid var(--line)}
 .fam-lead{max-width:63ch;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:1.03rem}
+.fam-more{display:inline-block;color:var(--purple);font-weight:600;text-decoration:none;white-space:nowrap}
+.fam-more:hover{text-decoration:underline}
 .fam{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:0;padding:0}
 .fam li{margin:0;display:flex}
 .fam a,.fam .here{display:flex;flex-direction:column;gap:8px;width:100%;padding:19px 21px;border:1px solid var(--line);border-radius:17px;background:#fff;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -1330,7 +1332,7 @@ svg.inl{width:.8em;height:.8em;vertical-align:-.04em;color:var(--purple)}
 </div></section>
 <section id="family" class="wrap block"><div class="narrow">
 <h2>Part of ThinkMorph</h2>
-<p class="fam-lead">ThinkMorph is a line of work on native multimodal reasoning: text and images taking turns inside one thinking process, rather than a language model narrating what it sees. When perception is the bottleneck, there are two usual answers &mdash; call a tool that returns the image you need, or have the model imagine it &mdash; and they are treated as alternatives. MiHa puts both in one model, on the same questions, and finds that each route gets stronger for it.</p>
+<p class="fam-lead">ThinkMorph is a line of work on reasoning where text and images take turns inside one chain of thought, rather than a language model narrating what it saw. When a model needs an image mid-thought it can call a program that returns it or draw it itself, and systems commit to one of the two. MiHa demonstrates both on the same questions, and the routes strengthen each other rather than compete. <a class="fam-more" href="../about/">The direction in full &rarr;</a></p>
 </div>
 <ol class="fam">
 <li><a href="https://thinkmorph.github.io/"><span class="nm"><span class="w">ThinkMorph</span><em class="vn">ICLR 2026</em></span><p>A first attempt at unified multimodal reasoning: interleaved text&ndash;image thought, and the coordination that emerges once the visual steps carry their share.</p></a></li>

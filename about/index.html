@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let&rsquo;s Think in Multimodality | ThinkMorph</title>
+<meta name="description" content="ThinkMorph is a line of work on reasoning where text and images take turns inside a single chain of thought. ThinkMorph, ThinkMorph-SSL and ThinkMorph-MiHa, and how they follow from one another.">
+<meta property="og:title" content="Let's Think in Multimodality">
+<meta property="og:description" content="Reasoning where text and images take turns inside a single chain of thought: ThinkMorph, ThinkMorph-SSL and ThinkMorph-MiHa.">
+<meta property="og:url" content="https://thinkmorph.github.io/about/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="../static/brand/thinkmorph-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Carlito:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6; --surface:#fff; --ink:#151515; --ink-2:#4a4945; --ink-3:#75746d;
+  --rule:#e4e2db; --brand:#13898A; --brand-ink:#0e6f70; --indigo:#4E4596; --periwinkle:#6169B3;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --wordmark:"Carlito",Calibri,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 26px}
+
+.bar{border-bottom:1px solid transparent}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:62px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 19px/1 var(--wordmark);color:var(--periwinkle)}
+.brand img{width:27px;height:27px}
+.bar nav{display:flex;gap:18px;font-size:.93rem;color:var(--ink-2)}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{color:var(--brand-ink)}
+
+h1{margin:38px 0 0;font-size:clamp(2.1rem,5.4vw,3rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.intro{margin:26px 0 0;font-size:1.08rem;color:var(--ink-2)}
+.intro em{color:var(--ink);font-style:italic}
+.rule{margin:52px 0 0;border:0;border-top:1px solid var(--rule)}
+h2.sec{margin:46px 0 4px;font-size:.68rem;letter-spacing:.14em;font-family:var(--mono);font-weight:500;color:var(--ink-3);text-transform:uppercase}
+
+.work{padding:34px 0;border-bottom:1px solid var(--rule)}
+.work:last-of-type{border-bottom:0}
+.work .no{font:500 .68rem/1 var(--mono);letter-spacing:.1em;color:var(--brand)}
+.work h3{margin:11px 0 0;font-size:1.3rem;letter-spacing:-.015em;display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.work h3 .sfx{color:var(--brand)}
+.work h3 .vn{font:500 .62rem/1 var(--mono);letter-spacing:.08em;color:var(--ink-3);border:1px solid var(--rule);border-radius:5px;padding:4px 6px;background:var(--surface)}
+.work .q{margin:9px 0 0;font-size:1.06rem;font-weight:500;color:var(--indigo)}
+.work p{margin:10px 0 0;color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 0}
+.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.86rem;font-weight:500;padding:6px 12px;border:1px solid var(--rule);border-radius:30px;background:var(--surface);transition:border-color .15s,transform .15s}
+.links a:hover{border-color:var(--brand);color:var(--brand-ink);transform:translateY(-1px)}
+.links a.here{background:var(--bg);border-style:dashed;color:var(--ink-3)}
+.links a.here:hover{transform:none;border-color:var(--rule);color:var(--ink-3)}
+
+.close{margin:40px 0 0;font-size:1.06rem;color:var(--ink-2)}
+footer{margin:64px 0 0;border-top:1px solid var(--rule)}
+.foot-in{display:flex;justify-content:space-between;gap:16px;padding:22px 0 46px;font-size:.88rem;color:var(--ink-3)}
+.foot-in a{text-decoration-color:var(--rule)}
+@media (max-width:600px){.bar nav{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="../"><img src="../static/brand/thinkmorph-mark.svg" alt="" width="27" height="27">ThinkMorph</a>
+  <nav><a href="../">ThinkMorph</a><a href="../ssl/">SSL</a><a href="../miha/">MiHa</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Let&rsquo;s Think in Multimodality</h1>
+
+  <p class="intro">Someone giving directions draws a map. Someone explaining a proof rotates the shape, marks the angle, and only then says what follows. In both cases the drawing is not an illustration of the thought. It is part of it.</p>
+
+  <p class="intro">Machine reasoning is written in language. A multimodal model looks once, turns what it saw into words, and everything after that happens in text. This is enough for most questions, which is why it became the default. It is least enough where the next step is an operation on the image itself: crop to the thing you are unsure about, redraw the scene from another viewpoint, put the pieces back in order.</p>
+
+  <p class="intro">ThinkMorph is a line of work on reasoning where text and images take turns inside one chain of thought, each doing the part it does better: logic in words, spatial operations in images. Three papers so far, each starting where the last one stopped.</p>
+
+  <hr class="rule">
+  <h2 class="sec">The work so far</h2>
+
+  <article class="work">
+    <span class="no">01</span>
+    <h3><span>ThinkMorph</span><span class="vn">ICLR 2026</span></h3>
+    <p class="q">Does the thinking have to happen in words?</p>
+    <p>A chain of thought is a sequence of sentences, and a multimodal one is usually that same sequence with an image at the front. ThinkMorph asks what happens when generated images sit between the sentences and carry their share of the reasoning, instead of illustrating a conclusion already reached in words. What came back was not only higher scores: the model coordinates the two media, using each for what it is better at, and shows abilities that no individual training step targeted.</p>
+    <div class="links"><a href="../">Project page</a><a href="https://arxiv.org/abs/2510.27492">arXiv</a><a href="https://github.com/ThinkMorph/ThinkMorph">Code</a><a href="https://huggingface.co/ThinkMorph">Models</a></div>
+  </article>
+
+  <article class="work">
+    <span class="no">02</span>
+    <h3><span>ThinkMorph<span class="sfx">-SSL</span></span><span class="vn">NeurIPS 2026</span></h3>
+    <p class="q">Can the supervision come from the images themselves?</p>
+    <p>To learn this kind of reasoning a model needs traces, and a trace needs an intermediate image that someone first decided would be the useful one. That puts people in the loop of every new domain, which waits for a human to work out what the picture should be. SSL writes classical pretext tasks as interleaved traces instead: colorization, inpainting, jigsaw, deformation. Corruption and restoration carry their own supervision, so the practice scales to images nobody annotated.</p>
+    <div class="links"><a href="../ssl/">Project page</a><a href="https://arxiv.org/abs/2611.32183">arXiv</a><a href="https://github.com/ThinkMorph/ThinkMorph-SSL">Code</a><a href="https://huggingface.co/datasets/ThinkMorph/Pretext-270K">Pretext-270K</a><a href="https://huggingface.co/datasets/ThinkMorph/Instruct-180K">Instruct-180K</a></div>
+  </article>
+
+  <article class="work">
+    <span class="no">03</span>
+    <h3><span>ThinkMorph<span class="sfx">-MiHa</span></span><span class="vn">arXiv 2026</span></h3>
+    <p class="q">Rival routes, or one capability?</p>
+    <p>When a model needs an image mid-thought there are two ways to get one: call a program that returns it, or draw it. Systems commit to one of them, and the two lines of work are measured against each other. MiHa demonstrates both routes on the same questions, so that the choice is not inherited from the dataset a question came from. The routes strengthen each other rather than compete, and a small share of trajectories that switch after a failed visual step raises accuracy on those cases from 44.7 to 65.2 on a navigation benchmark.</p>
+    <div class="links"><a href="../miha/">Project page</a><a href="https://arxiv.org/abs/2612.27115">arXiv</a></div>
+  </article>
+
+  <hr class="rule">
+
+  <p class="close">Which architecture gets there is still open, and we do not assume it has to be a unified one. We do think unified is worth pushing on, and these are the pushes so far.</p>
+</main>
+
+<footer><div class="wrap foot-in">
+  <span>ThinkMorph &middot; 2026</span>
+  <span><a href="../">thinkmorph.github.io</a></span>
+</div></footer>
+
+</body>
+</html>
